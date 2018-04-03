@@ -1,0 +1,9 @@
+Here are the steps for adding a new metric to WikiChron.
+
+First, you need to define a function &mdash;likely in the stats.py file&mdash; that computes the metric value. This function has to have two arguments: (data, index) and it has to return a Pandas Time Series.
+* data is all the edition history data (except for the bots activity) of the wiki formatted as a pandas dataframe.
+* index is an index with all the months between the date of creation of the wiki and the last date of the dump, in a pandas <code>DatetimeIndex</code> format. Use it as a base index to reindex your data in order to not accidentally delete dates with empty data when you are grouping data or so.
+
+Then, you need to create an instance of the Metric class and append it to the returning list in <code>generate_metrics()</code> inside <code>metrics_generator.py</code> file. If your metric isn't in <code>stats.py</code> file, make sure that your metric functions is imported in <code>metrics_generator.py</code>.
+
+Finally, if your new metric is in a new category, or in other words, if you have created another category along your new metric, you'll need to add it to the <code>metric_names</code> list in <code>side_bar.py</code>.
