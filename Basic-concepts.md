@@ -1,0 +1,6 @@
+Here we explain basic concepts we use in WikiChron, so that you can understand: what exactly we refer with certain terms, how is the data we work from and what are the assumptions we have taken.
+
+* Page: Any wiki page of the wiki. Pages can be content pages (articles), but also User pages, Talk pages, Help Pages, etc. For our research, we are currently analyzing a subset of all the mediawiki pages 
+* Article: An article, as defined by mediawiki, is a page of content. More technically speaking, it's any page which belongs to the [(Main) namespace](https://www.mediawiki.org/wiki/Help:Namespaces#(Main)) of a wiki. However, sometimes Wikia refers to *articles* when it says *pages* (for instance, in the top right counter of "pages" of any Wikia wiki)
+* Edition: This is the most atomic unity of a change in a wiki. It has info about the text changed, the date-time when it was made, the author (either anonymous or registered) and the page changed. An edition can be made only by one user in one page. In Wikichron, we have removed all the bot editions in order to drop off artificial noise.
+* Wiki dump: A record of all the edits made in a wiki. Wikichron uses a processed csv version of this dump in order to generate the plots.
