@@ -1,6 +1,6 @@
 Here we explain basic concepts we use in WikiChron, so that you can understand: what exactly we refer with certain terms, how is the data we work from and what are the assumptions we have taken.
 
-## Glossary
+# Glossary
 * Page: Any wiki page of the wiki. Pages can be content pages (articles), but also User pages, Talk pages, Help Pages, etc. For our research, we are currently analyzing a subset of pages from the most relevant [mediawiki namespaces](http://community.wikia.com/wiki/Help:Namespace). More on this later.
 * Article. An article, as defined by mediawiki, is a page of content. More technically speaking, it's any page which belongs to the [(Main) namespace](https://www.mediawiki.org/wiki/Help:Namespaces#(Main)) of a wiki. However, sometimes Wikia refers to *articles* when it says *pages* (for instance, in the top right counter of "pages" of any Wikia wiki)
 * Edition. This is the most atomic unity of a change in a wiki. It has info about the text changed, the date-time when it was made, the author (either anonymous or registered) and the page changed. An edition can be made only by one user in one page.
@@ -12,8 +12,13 @@ Here we explain basic concepts we use in WikiChron, so that you can understand: 
 * *Ratio* metric. Metric which consists in a quotient of two metrics.
 * Calendar dates. Time expressed in natural calendar dates i.e. Jan 2010, Feb 2010.
 * Months from birth. Time expressed in discrete numbers of months from the date when the wiki was created.
+* Contribution. As of today, whenever we say *contribution* we are referring to *edition*. However, we don't discard to use more complex evaluation in the future, like using the number of bytes, words, editions, etc.
 
-## Assumptions
+# Assumptions
 * We are generating the dumps from the page history of the following namespaces: (-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 110, 111, 500, 501, 502, 503, 1200, 1201, 1202, 2000, 2001, 2002). All these namespaces are available automatically to any wiki created in Wikia, but there can be more pages in other namespaces, as well as wiki admins can add extra extensions which add more pages so the total number of pages. This is why the number of pages we analyze and the total number of pages shown in Special:Statistics may differ.
-* Bots edits. In WikiChron, we have removed all the bot editions in order to drop off artificial noise. To do this, we need the user ids of those bots. This data should be in the wikis.json file. To retrieve the bots ids, we query for all the users in bot or bot-global user groups.
-* We always count anonymous editions, although we don't do identity merging, so you have to have in mind that actual users and editions per user can be slightly different in the reality.
+* Bots edits. In WikiChron, we have removed all the bot editions in order to drop off artificial noise. To do this, we need the user ids of those bots. This data should be in the `wikis.json` file. To retrieve the bots ids, we query for all the users in bot or bot-global user groups.
+* Users new and user number. Since we are using a wiki *editions* dump, for an user to be counted in WikiChron stats she has to have done at least one edition during the whole wiki life. Hence, registered users with no editions will not be counted.
+* Anonymous users. We always count anonymous editions, but we don't do identity merging more than assuming that anon users with same IP are the same user. So you have to have in mind that actual users and editions per user can be slightly different in the reality.
+## Distribution of Work metrics
+* As of today, for distribution of work metrics we are using the cumulative data until any given date. However, we know that this approach can be lead to very inflexible values as wiki grows, so we are exploring better time ranges for these metrics.
+* We have set a minimum number of users per metric that a wiki must have in order to calculate the metrics. You can find those values here: https://github.com/Grasia/WikiChron/blob/master/lib/metrics/stats.py#L17
