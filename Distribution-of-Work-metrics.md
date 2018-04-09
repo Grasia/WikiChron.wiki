@@ -10,14 +10,17 @@ Gini coefficient
 First, we resort to a general inequality metric. The Gini coefficient is a very common measure used to measure the inequality in a population, and in our case it is used to measure the participation inequality. It takes a real value from 0 to 1, being 0 a perfectly equal community (e.g. all community members perform the exact amount of contributions) and 1 an absolutely unequal community (e.g. one person assumes all the workload while the others do nothing). We have implemented the Gini coefficient with a correction factor for small data sets, following .
 
 Let \(n\) be the number of contributors and \(y_i\) the contribution of individual \(i\), with \( y_i, i = 1 to n \), indexed in non-decreasing order \( (y_i \leq y_{i+1}) \) then:
-![Gini formula](assets/gini.svg.png)
+
+![Gini formula](assets/gini.png)
 
 Ratio 10:90
 -----------
 
 Second, we aim to compare the participation from top contributors and the rest of the community. In order to do this, we have created a metric called *Ratio 10:90*, which calculates the quotient between the number of contributions from to the top 10% of contributors divided by the number contributions made by the other 90%. The ratio is 1 if the total contributions by the top contributors are equal to the contributions made by the rest; less than zero if the top 10% contributes less than the rest; and greater than 1 if the top top 10% contributes more than the other ninety percent, which is often the case in collaborative communities. Let \(n\) be the number of contributors and \(x_i\) the contribution of individual \(i\) with \(i = 1,...,n\) indexed in non-increasing order \( (x_i \geq x_{i+1}) \):
 
-\[R_{10:90} = \frac{\sum_{i=1}^{k} x_i}{\sum_{i=k+1}^{n} x_i},\] where \( k \) is \( \lceil 0.10 * n \rceil \).
+![Ratio 10:90 formula](assets/ratio_10_90.png)
+
+where \( k \) is \( \lceil 0.10 * n \rceil \).
 
 Ratios between top contributors
 -------------------------------
@@ -30,4 +33,4 @@ The higher the values of these metrics the longer the right tail of the particip
 
 Let \(n\) be the number of contributors and \(x_i\), the contribution of individual \(i\), with \(i = 1,...,n\), indexed in non-increasing order \( (x_i \geq x_{i+1}) \):
 
-\[P_{j / k} = \frac{ x_{\lfloor j * 0.01 \rfloor} }{ x_{\lfloor k * 0.01 \rfloor]} },\] being \( j \in \{1, 5, 10\}\) the dividend percentile and \( k \in \{5, 10, 20\} \) the divider percentile, with \(j>k\).
+![Ratio Percentile j/k formula](assets/percentile_j_k.png).
