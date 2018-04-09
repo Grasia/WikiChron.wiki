@@ -26,5 +26,5 @@ Here we explain basic concepts we use in WikiChron, so that you can understand: 
 </li>
 <li>As of today, for distribution of work metrics we are using the cumulative data until any given date. However, we know that this approach can be lead to very inflexible values as wiki grows, so we are exploring better time ranges for these metrics.</li>
 <li>We have set a minimum number of users per metric that a wiki must have in order to calculate the metrics. You can find those values here: https://github.com/Grasia/WikiChron/blob/master/lib/metrics/stats.py#L17</li>
-<li><p>For more information, there is a wiki page with detailed description of the Ditribution of Work metrics.</p></li></ul>
+<li><p>For more information, there is a wiki page with detailed description of the [[Distribution of Work metrics]].</p></li></ul>
 
