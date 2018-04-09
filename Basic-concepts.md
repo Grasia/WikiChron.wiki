@@ -8,7 +8,7 @@ Here we explain basic concepts we use in WikiChron, so that you can understand: 
 * User. There are two types: _Registered user_ i.e. it has a user account with a account name an user page, and an _Anonymous user_ which is identified by an IP address. This decision adds noise, but we consider that the no-aggregation of edits from the same IP is more misleading and less informative. Furthermore, an anonymous user can be editing from different IPs, or an anonymous user can be turn into a registered user at some time and being registered edit anonimously; however, in WikiChron we don't attemp these kinds of id merging.
 * Active users. We use the [MediaWiki's definition](https://www.mediawiki.org/wiki/Analytics/Metric_definitions#Active_editor) which states that an active user is any user who have made any action (edit) to any page during the last 30 days.
 * Article:Talk y User:Talk pages. These are discussion pages that wiki users use to coordinate and communicate with each other. In the past, previous research focused has been done on these because they help to measure coordination within a community. This is why we have created some specific metrics to show edits on this.
-* Monthly and cumulative metrics. For many metrics we are interested in having both the value in a per-month basis (*Monthly*) and the value considering the sum of the values for the current month and all the previous months.
+* Monthly and cumulative metrics. For many metrics we are interested in having both the value in a per-month basis (*Monthly*) and the value considering the sum of the values for the current month and all the previous months (*Cumulative*).
 * *Ratio* metric. Metric which consists in a quotient of two metrics.
 * Calendar dates. Time expressed in natural calendar dates i.e. Jan 2010, Feb 2010.
 * Months from birth. Time expressed in discrete numbers of months from the date when the wiki was created.
@@ -22,3 +22,4 @@ Here we explain basic concepts we use in WikiChron, so that you can understand: 
 ## Distribution of Work metrics
 * As of today, for distribution of work metrics we are using the cumulative data until any given date. However, we know that this approach can be lead to very inflexible values as wiki grows, so we are exploring better time ranges for these metrics.
 * We have set a minimum number of users per metric that a wiki must have in order to calculate the metrics. You can find those values here: https://github.com/Grasia/WikiChron/blob/master/lib/metrics/stats.py#L17
+* For more information, there is a wiki page with detailed description of the Ditribution of Work metrics.
