@@ -33,4 +33,4 @@ The higher the values of these metrics the longer the right tail of the particip
 
 Let \(n\) be the number of contributors and \(x_i\), the contribution of individual \(i\), with \(i = 1,...,n\), indexed in non-increasing order \( (x_i \geq x_{i+1}) \):
 
-\[P_{j / k} = \frac{ x_{\lfloor j * 0.01 \rfloor} }{ x_{\lfloor k * 0.01 \rfloor]} },\] being \( j \in \{1, 5, 10\}\) the dividend percentile and \( k \in \{5, 10, 20\} \) the divider percentile, with \(j>k\).
+![Ratio Percentile j/k formula](assets/percentile_j_k.png).
