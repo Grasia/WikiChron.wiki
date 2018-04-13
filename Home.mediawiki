@@ -4,6 +4,6 @@ Here you can find the WikiChron documentation. There are pages more related to U
 
 Below you have an index of all the pages written so far:
 * [[Basic concepts]]. A glossary of terms used in WikiChron and assumptions taken for the metric calculations.
-* [[Distribution of Participation metrics]]. A detailed description of the metrics regarding distribution of Work / Contribution within a Wiki.
+* [[Metrics about distribution of participation]]. A detailed description of the metrics regarding distribution of Work / Contribution within a Wiki.
 * [[Testing Python packages]]. Some explanations to test the different modules that make up WikiChron.
 * [[How to add new metrics]]. A How-to for adding new metrics to WikiChron.
