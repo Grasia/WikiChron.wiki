@@ -23,8 +23,7 @@ Here we explain basic concepts we use in WikiChron, so that you can understand: 
 <li>New users and user number. Since we are using a wiki ''editions'' dump, for a user to be counted in WikiChron stats she has to have done at least one edition during the whole wiki life. Hence, registered users with no editions will not be counted.</li>
 <li>Anonymous users. We always count anonymous editions, but we don't do identity merging more than assuming that anon users with same IP are the same user. The consideration that every IP is an anonumous editor has been used in other studies such as [https://www.mediawiki.org/w/index.php?title=File%3AAnonymous_editors_-_WMF_R%26D_showcase_(Dec._2013).pdf&page=1 this work by Aaron Halfaker].  As a result, actual users and editions per user can be slightly different in the reality.</li>
 == Distribution of Participation metrics ==
-</li>
 <li>As of today, for distribution of work metrics we are using the cumulative data until any given date. However, we know that this approach can be lead to very inflexible values as wiki grows, so we are exploring better time ranges for these metrics.</li>
 <li>We have set a minimum number of users per metric that a wiki must have in order to calculate the metrics. You can find those values here: https://github.com/Grasia/WikiChron/blob/master/lib/metrics/stats.py#L17</li>
-<li><p>For more information, there is a wiki page with detailed description of the [[Distribution of Participation metrics]].</p></li></ul>
+<li>For more information, there is a wiki page with detailed description of the [[Metrics about distribution of participation]].</li></ul>
 
