@@ -27,3 +27,7 @@ Here we explain basic concepts we use in WikiChron, so that you can understand: 
 <li>We have set a minimum number of users per metric that a wiki must have in order to calculate the metrics. You can find those values here: https://github.com/Grasia/WikiChron/blob/master/lib/metrics/stats.py#L17</li>
 <li>For more information, there is a wiki page with detailed description of the [[Metrics about distribution of participation]].</li></ul>
 
+= Time axis options =
+There are two possibilities to display the time axis (x axis) for the time series graphs:
+* Calendar dates. This option plots the data into the corresponding date it was generated, i.e. the axis will show the dates Dec 2011, Jan 2012, Feb 2012 and so on. This option is specially useful for one-wiki analysis.
+* Months from birth. This option sets the time axis to a count of natural numbers starting from 1, where 1 is the month when the wiki was born, and the following numbers are the offset in months relative to when the wiki was born. This option is more useful for multi-wiki analysis, in this case, the count will start with the month of birth of the oldest (oldest birth date) wiki. Note that we are not taking in account that the birth month possibly have less days, and, hence, expected lower values than the rest of months. For instance, if foowiki was born in 9th of December 2011, the month 1 refers to the interval between 9 to 31st of December, including 23 days only; while the next month, month 2, will include the whole 31 days of January, the next one 28 and so on.
