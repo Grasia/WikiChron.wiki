@@ -26,9 +26,8 @@ Then, you need to create an instance of the Metric class and append it to the re
 
 An instance of the Metric class has to have the following attributes:
 * code: an unique string id for this metric. It could be the name of the function in the stats.py file.
-* text
-* category
-* func
-* descp
-
+* text: title of the metric to display in the UI selection list. Make it short but inteligible. It should not use more than one line in the side bar interface. 
+* category: A enum value of type MetricCategory which this metric belongs to (see [https://github.com/Grasia/WikiChron/blob/master/lib/metrics/metric.py#L15 MetricCategory Enum source]).
+* func: Python function to call in order to compute this metric. Presumably, a function located in the stats.py file.
+* descp: Short description (about a paragraph) of what the metric consists in.
 Finally, if your new metric is in a new category, or in other words, if you have created another category along your new metric, you'll need to add it to the <code>metric_names</code> list in <code>side_bar.py</code>.
