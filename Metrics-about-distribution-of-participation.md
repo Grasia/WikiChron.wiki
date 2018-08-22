@@ -35,4 +35,4 @@ Let \(n\) be the number of contributors and \(x_i\), the contribution of individ
 
 ![Ratio Percentile j/k formula](assets/percentile_j_k.png)
 
-being <math> j \in \{1, 5, 10\}</math> the dividend percentile and <math> k \in \{5, 10, 20\} </math> the divider percentile, with <math>j>k</math>.
+being <math> j \in \{1, 5, 10\}</math> the dividend percentile and <math> k \in \{5, 10, 20\} </math> the divider percentile, with <math>j<k</math>.
