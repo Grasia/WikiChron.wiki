@@ -1,9 +1,33 @@
 Here are the steps for adding a new metric to WikiChron.
 
-First, you need to define a function &mdash;likely in the stats.py file&mdash; that computes the metric value. This function has to have two arguments: (data, index) and it has to return a Pandas Time Series.
+The code that computes each metric is located inside the Wikichron's source code, more precisely it's in the lib/metrics/stats.py.
+
+For each new mettric, you need to define a function &mdash;likely in the stats.py file&mdash; that computes the metric value. This function has to have two arguments: (data, index) and it has to return a Pandas Time Series where it has an index .
 * data is all the edition history data (except for the bots activity) of the wiki formatted as a pandas dataframe.
 * index is an index with all the months between the date of creation of the wiki and the last date of the dump, in a pandas <code>DatetimeIndex</code> format. Use it as a base index to reindex your data in order to not accidentally delete dates with empty data when you are grouping data or so.
 
-Then, you need to create an instance of the Metric class and append it to the returning list in <code>generate_metrics()</code> inside <code>metrics_generator.py</code> file. If your metric isn't in <code>stats.py</code> file, make sure that your metric functions is imported in <code>metrics_generator.py</code>.
+The format for the data pandas dataframe argument is as follows:
+<pre>
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 21628 entries, 0 to 21627
+Data columns (total 8 columns):
+page_id             21628 non-null int64
+page_title          21628 non-null object
+page_ns             21628 non-null int64
+revision_id         21628 non-null int64
+timestamp           21628 non-null datetime64[ns]
+contributor_id      21628 non-null object
+contributor_name    21628 non-null object
+bytes               21628 non-null int64
+dtypes: datetime64[ns](1), int64(4), object(3)
+</pre>
 
+Then, you need to create an instance of the Metric class and append it to the returning list in <code>generate_metrics()</code> inside <code>lib/metrics/metrics_generator.py</code> file. If your metric isn't in <code>lib/metrics/stats.py</code> file, make sure that your metric functions is imported in <code>lib/metrics/metrics_generator.py</code>.
+
+An instance of the Metric class has to have the following attributes:
+* code: an unique string id for this metric. It could be the name of the function in the stats.py file.
+* text: title of the metric to display in the UI selection list. Make it short but inteligible. It should not use more than one line in the side bar interface. 
+* category: A enum value of type MetricCategory which this metric belongs to (see [https://github.com/Grasia/WikiChron/blob/master/lib/metrics/metric.py#L15 MetricCategory Enum source]).
+* func: Python function to call in order to compute this metric. Presumably, a function located in the stats.py file.
+* descp: Short description (about a paragraph) of what the metric consists in.
 Finally, if your new metric is in a new category, or in other words, if you have created another category along your new metric, you'll need to add it to the <code>metric_names</code> list in <code>side_bar.py</code>.
