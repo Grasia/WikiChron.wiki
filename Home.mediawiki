@@ -7,3 +7,4 @@ Below you have an index of all the pages written so far:
 * [[Metrics about distribution of participation]]. A detailed description of the metrics regarding distribution of Work / Contribution within a Wiki.
 * [[Testing Python packages]]. Some explanations to test the different modules that make up WikiChron.
 * [[How to add new metrics]]. A How-to for adding new metrics to WikiChron.
+* [[Downloading and working with the data]]. How to download the data corresponding to the graphs being displayed of computed metrics in selected wikis, and how to load it with other data analysis tools like pandas.
