@@ -8,4 +8,4 @@ Below you have an index of all the pages written so far:
 * [[Testing Python packages]]. Some explanations to test the different modules that make up WikiChron.
 * [[How to add new metrics]]. A How-to for adding new metrics to WikiChron.
 * [[Downloading and working with the data]]. How to download the data corresponding to the graphs being displayed of computed metrics in selected wikis, and how to load it with other data analysis tools like pandas.
-* [[How to add a new wiki]]. How to add new wikis to WikiChron in order to be able to analyze the wikis that you wish, not only the ones included by default.
+* [[How to add a new wiki]]. How to add new wikis to WikiChron in order to be able to visualize any wiki that you wish in your own instance of WikiChron.
