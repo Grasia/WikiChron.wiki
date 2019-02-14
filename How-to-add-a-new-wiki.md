@@ -28,12 +28,14 @@ This will create the corresponding .csv file in your local data/ directory. If y
 NOTE: [all this information can be found in the "Process the dump" subsection of the "XML Dumps" section of the README](https://github.com/Grasia/WikiChron#process-the-dump).
 
 # Modify the wikis.json file
-[As it is stated in the "provide some metadata of the wiki" section of the README](https://github.com/Grasia/WikiChron#provide-some-metadata-of-the-wiki), you need to provide some metadata of your wiki in the wikis.json file, like the number of pages, the number of users, the user ids of the bots, etc.
+Finally, you need to provide some metadata of your wiki in the `wikis.json` file. That file must have an entry for each wiki with, at least, the following fields: name, url, data, pages number and, optionally, a list of user ids (typically, bots) from which you want to remove their activity.
+
+There is an example of `wikis.json` file in the data/ directory of the repo with a given sample set of wikis. But note that the required information in this file will change in the future. Stay tuned to that file and to the new updates coming.
 
 You can edit this file by hand and write the corresponding data or, in case you are using Wikia wikis or similar compatible wikis, you can use the script `generate_wikis_json.py` coded for this purpose.
 
-This script gets a file called `wikis.csv` as input, which has a list of the wiki urls and the filename of the csvs you want to add to WikiChron, and properly find the metadata needed and edits the file wikis.json accordingly. You can see the wikis.csv given as an example for the wikis data provided with WikiChron by default. Once you have set your wikis.csv file (you can just append your wikis to the one provided, since the script won't overwrite the previous gotten wikis.json data), just run:
+This script gets a file called `wikis.csv` as input, which has a list of the wiki urls and the filename of the csvs you want to add to WikiChron, and properly find the metadata needed and edits the file `wikis.json` accordingly. You can see the `wikis.csv` given as an example for the wikis data provided with WikiChron by default. Once you have set your `wikis.csv` file (you can just append your wikis to the one provided, since the script won't overwrite the previous gotten `wikis.json` data), just run:
 
-<code>ptyhon3 generate_wikis_json.py</code>
+<code>python generate_wikis_json.py</code>
 
 Launch WikiChron and now you should see your new wikis added to the list. Note that you might need to restart WikiChron if it was running before you added the new wiki
