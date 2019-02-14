@@ -25,8 +25,6 @@ This will create the corresponding .csv file in your local data/ directory. If y
 
 <code>python3 -m dump_parser data/*.xml</code>
 
-NOTE: [all this information can be found in the "Process the dump" subsection of the "XML Dumps" section of the README](https://github.com/Grasia/WikiChron#process-the-dump).
-
 # Modify the wikis.json file
 Finally, you need to provide some metadata of your wiki in the `wikis.json` file. That file must have an entry for each wiki with, at least, the following fields: name, url, data, pages number and, optionally, a list of user ids (typically, bots) from which you want to remove their activity.
 
