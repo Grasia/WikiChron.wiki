@@ -32,7 +32,9 @@ There is an example of `wikis.json` file in the data/ directory of the repo with
 
 You can edit this file by hand and write the corresponding data or, in case you are using Wikia wikis or similar compatible wikis, you can use the script `generate_wikis_json.py` coded for this purpose.
 
-This script gets a file called `wikis.csv` as input, which has a list of the wiki urls and the filename of the csvs you want to add to WikiChron, and properly find the metadata needed and edits the file `wikis.json` accordingly. You can see the `wikis.csv` given as an example for the wikis data provided with WikiChron by default. Once you have set your `wikis.csv` file (you can just append your wikis to the one provided, since the script won't overwrite the previous gotten `wikis.json` data), just run:
+The script will look for the directory defined in the environment variable `WIKICHRON_DATA_DIR` for a file called `wikis.csv`, which has a list of the wiki urls and the filename of the csvs you want to add to WikiChron, and properly find the metadata needed and edits the file `wikis.json` accordingly. That output `wikis.json` will be placed in the directory defined by `WIKICHRON_DATA_DIR` as well.
+
+You can see the `wikis.csv` given as an example for the wikis data provided with WikiChron by default. Once you have set your `wikis.csv` file (you can just append your wikis to the one provided, since the script won't overwrite the previous gotten `wikis.json` data), just run:
 
 <code>python generate_wikis_json.py</code>
 
