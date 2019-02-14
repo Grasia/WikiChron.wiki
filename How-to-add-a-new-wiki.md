@@ -1,9 +1,18 @@
-Here are the steps for adding a new wiki to WikiChron (note that, by default, wikichron already includes some wikis for testing and example purposes:
+Here are the steps for adding a new wiki to WikiChron (note that, by default, wikichron already includes some wikis for testing and example purposes).
 
-# Get the dump
-First, once you know which wiki you are going to analyze, you should focus on which is the source it comes from. It can be a Wikia wiki, a Wikimedia project wiki, or another kind of wiki (like a self-hosted wiki). WikiChron can analyze any of those as long as the input data is in the right format.
+WikiChron can use any kind of mediawiki wiki as long as the input data is in the right format. You will have to process the data into a csv with some specific format and data. To do that we provide a script that transforms any mediawiki XML dump into that csv input data file. Below, you can find the steps to go and add a new wiki to your WikiChron instance.
 
-The procedure to download the XML dump depends on the source, so first of all, go check the "XML Dumps" section of the README file in https://github.com/Grasia/WikiChron#xml-dumps , which will provide you with all the information you need to get the XML dump of your wiki.
+# Get the wiki history dump
+
+First, you will need the xml file corresponding to the full revision history of the wiki.
+
+If you have shell access to the server, there is an easy way to generate the dump manually using [the dumpBackup.php script](https://www.mediawiki.org/wiki/Manual%3aDumpBackup.php)
+
+If you don't have shell access to the server you have different options available to download it depending on the hosting provider that your wiki is using:
+
+- **Wikia wikis**: Supposedly, Wikia automatically generates dumps and provides them for every wiki they host. However, [there is a known bug](http://memory-alpha.wikia.com/wiki/Forum:FYI:_Corrupted_database_backups_(dumps)) in this generation that cuts off the output dumps for large wikis. The best option here is to use [this nice script](https://github.com/Grasia/wiki-scripts/tree/master/wiki_dump_downloader) that request and download the complete xml dump through the Special:Export interface. Please, keep in mind that this script does not download all the namespaces available when generating dumps for a wiki, but a wide subset of them ([you can fin more detailed info in the wiki](https://github.com/Grasia/WikiChron/wiki/Basic-concepts#assumptions)).
+- **Wikimedia project wikis**: For wikis belonging to the Wikimedia project, you already have a regular updated repo with all the dumps here: http://dumps.wikimedia.org. [Select your target wiki from the list](https://dumps.wikimedia.org/backup-index-bydb.html) and download the complete edit history dump and uncompress it.
+- For **other wikis**, like self-hosted wikis, you should use the wikiteam's dumpgenerator.py script. You have a simple tutorial in their wiki: https://github.com/WikiTeam/wikiteam/wiki/Tutorial#I_have_no_shell_access_to_server. Its usage is very straightforward and the script is well maintained. Remember to use the --xml option to download the full history dump.
 
 Remember to join all possible parts of the dump in one dump only and make sure it has the full history of every page of the wiki you want to analyze, and not only the current-only version of the dump.
 
