@@ -17,13 +17,13 @@ If you don't have shell access to the server you have different options availabl
 Remember to join all possible parts of the dump in one dump only and make sure it has the full history of every page of the wiki you want to analyze, and not only the current-only version of the dump.
 
 # Process the dump
-Once you have your XML dump, you need to process the dump in order to get the corresponding .csv file. To do so, go run the script dump_parser, this script is listed as requirement for WikiChron, but you could also install it standalone with `pip install wiki-dump-parser`. This script process any mediawiki dump and outputs a pre-processed and simplified csv file with all the information that WikiChron needs to print its plots. Run the script using
+Once you have your XML dump, you need to process the dump in order to get the corresponding .csv file. To do so, go run the script dump_parser, this script is listed as requirement for WikiChron, but you could also install it standalone with `pip install wiki-dump-parser`. This script process any mediawiki dump and outputs a pre-processed and simplified csv file with all the information that WikiChron needs to print its plots. Run the script using:
 
-<code>python3 -m dump_parser data/<name_of_your.xml></code>
+<code>python -m wiki_dump_parser data/<name_of_your.xml></code>
 
-This will create the corresponding .csv file in your local data/ directory. If you have more than one XML file, run the script as follows:
+This will create the corresponding .csv file in your local data/ directory. If you have more than one XML file, you can run the script as follows and process them all at once:
 
-<code>python3 -m dump_parser data/*.xml</code>
+<code>python -m wiki_dump_parser data/*.xml</code>
 
 # Modify the wikis.json file
 Finally, you need to provide some metadata of your wiki in the `wikis.json` file. That file must have an entry for each wiki with, at least, the following fields: name, url, data, pages number and, optionally, a list of user ids (typically, bots) from which you want to remove their activity.
